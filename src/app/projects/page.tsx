@@ -1,74 +1,91 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/portfolio";
-import { Typography } from "@/components/ui/typography";
-import { Project } from "@/types/portfolio";
-import { useState } from "react";
 import { projects as projectsData } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
+const STATUS_FILTERS = ["All", "Completed", "Building"] as const;
+type StatusFilter = (typeof STATUS_FILTERS)[number];
 
 export default function Projects() {
-  const [selectedStatus, setSelectedStatus] = useState<string>("");
-  const [filteredProjects, setFilteredProjects] =
-    useState<Project[]>(projectsData);
+  const [selectedStatus, setSelectedStatus] = useState<StatusFilter>("All");
 
-  const handleStatusClick = (status: string): void => {
-    if (selectedStatus === status) {
-      // Clears filter if clicking same status
-      setSelectedStatus("");
-      setFilteredProjects(projectsData);
-    } else {
-      setSelectedStatus(status);
-      setFilteredProjects(
-        projectsData.filter((project) => project.metadata?.status === status),
-      );
-    }
-  };
+  const counts = useMemo(() => {
+    return {
+      All: projectsData.length,
+      Completed: projectsData.filter((p) => p.metadata?.status === "Completed")
+        .length,
+      Building: projectsData.filter((p) => p.metadata?.status === "Building")
+        .length,
+    };
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedStatus === "All") return projectsData;
+    return projectsData.filter(
+      (project) => project.metadata?.status === selectedStatus
+    );
+  }, [selectedStatus]);
 
   return (
-    <>
-      <div className="flex flex-col gap-3 sm:gap-4 border-b border-border pb-8 sm:pb-12">
-        <Typography variant="heading1" className="uppercase font-bold">
-          Projects.
-        </Typography>
-        <Typography variant="body">
-          My projects and experiments. Across various technologies and domains.
-        </Typography>
-      </div>
+    <div className="space-y-8 sm:space-y-10">
+      {/* Page Header */}
+      <header className="space-y-3 border-b border-border/80 pb-6 sm:pb-8 animate-fade-in-up">
+        <p className="font-mono text-xs uppercase tracking-widest text-portfolio-accent">
+          Projects
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
+          Selected work &amp; experiments.
+        </h1>
+        <p className="text-sm sm:text-base text-foreground-2 max-w-[60ch]">
+          Full-stack SaaS platforms, browser extensions, developer tools, and UI
+          explorations.
+        </p>
 
-      <div className="section-spacing">
-        <div className="sticky top-0 z-10 backdrop-blur-xl p-4">
-          <div className="spacing-secondary flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
-            <Typography variant="heading2">All projects</Typography>
-            <Typography variant="helpText">
-              ({filteredProjects.length})
-            </Typography>
-          </div>
-
-          <div className="flex flex-wrap gap-1 sm:gap-2 my-3 sm:mb-4">
-            {["Completed", "Building", "On Hold"].map((status) => (
-              <div
+        {/* Filter tabs */}
+        <div className="flex flex-wrap items-center gap-2 pt-3">
+          {STATUS_FILTERS.map((status) => {
+            const active = selectedStatus === status;
+            return (
+              <button
                 key={status}
-                onClick={() => handleStatusClick(status)}
-                className={`cursor-pointer border border-border rounded-md px-2 py-1 hover:bg-accent hover:text-accent-foreground transition-colors ${
-                  selectedStatus === status
-                    ? "bg-primary text-primary-foreground"
-                    : ""
-                }`}
+                type="button"
+                onClick={() => setSelectedStatus(status)}
+                className={cn(
+                  "inline-flex items-center gap-2 h-8 px-3 rounded-full text-xs font-medium transition-colors border",
+                  active
+                    ? "bg-foreground text-background border-foreground"
+                    : "bg-card/70 text-muted-foreground border-border hover:text-foreground hover:bg-accent"
+                )}
               >
-                <Typography variant="helpText">{status}</Typography>
-              </div>
-            ))}
-          </div>
+                <span>{status}</span>
+                <span
+                  className={cn(
+                    "font-mono text-[11px]",
+                    active ? "text-background/75" : "text-muted-foreground/75"
+                  )}
+                >
+                  {counts[status]}
+                </span>
+              </button>
+            );
+          })}
         </div>
+      </header>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
-          {filteredProjects.map((project) => (
-            <div key={project.id} className="animate-fade-in-up h-full">
-              <ProjectCard project={project} />
-            </div>
-          ))}
-        </div>
+      {/* Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {filteredProjects.map((project, index) => (
+          <div
+            key={project.id}
+            className="animate-fade-in-up h-full"
+            style={{ animationDelay: `${index * 0.05}s` }}
+          >
+            <ProjectCard project={project} />
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   );
 }

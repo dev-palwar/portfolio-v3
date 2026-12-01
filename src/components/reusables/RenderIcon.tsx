@@ -25,23 +25,65 @@ import {
   SiDocker,
   SiZoom,
   SiResend,
+  SiLeetcode,
+  SiMedium,
+  SiRedis,
+  SiRazorpay,
+  SiBun,
 } from "react-icons/si";
 import { IoLogoFirebase } from "react-icons/io5";
-import { GoProjectSymlink } from "react-icons/go";
+import { GoProjectSymlink, GoArrowRight } from "react-icons/go";
 import { LiaLinkedinIn } from "react-icons/lia";
 import { BsTwitter } from "react-icons/bs";
 import { IoMdMail } from "react-icons/io";
 import { CiGlobe } from "react-icons/ci";
-import { cn } from "@/lib/utils";
-import { GoArrowRight } from "react-icons/go";
-import { SiLeetcode } from "react-icons/si";
-import { SiMedium } from "react-icons/si";
-import { SiRedis } from "react-icons/si";
-import { SiRazorpay } from "react-icons/si";
-import { SiBun } from "react-icons/si";
 import { GiBull } from "react-icons/gi";
+import { cn } from "@/lib/utils";
 
-// Maps icon names to color classes for colored display
+const TECH_LABELS: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  twitter: "X (Twitter)",
+  email: "Email",
+  website: "Website",
+  react: "React",
+  nextjs: "Next.js",
+  tailwindcss: "Tailwind CSS",
+  typescript: "TypeScript",
+  javascript: "JavaScript",
+  nodejs: "Node.js",
+  mongodb: "MongoDB",
+  expressjs: "Express.js",
+  graphql: "GraphQL",
+  chakraui: "Chakra UI",
+  sass: "Sass",
+  "framer-motion": "Framer Motion",
+  redux: "Redux",
+  webpack: "Webpack",
+  npm: "npm",
+  firebase: "Firebase",
+  vite: "Vite",
+  live: "Live",
+  next: "Next",
+  prisma: "Prisma",
+  python: "Python",
+  html: "HTML",
+  css: "CSS",
+  websocket: "WebSockets",
+  leetcode: "LeetCode",
+  medium: "Medium",
+  redis: "Redis",
+  bun: "Bun",
+  razorpay: "Razorpay",
+  bullmq: "BullMQ",
+  mysql: "MySQL",
+  shopify: "Shopify",
+  docker: "Docker",
+  zoom: "Zoom",
+  resend: "Resend",
+  "office.js": "Office.js",
+};
+
 const iconColorMap: Record<string, string> = {
   github: "text-github",
   linkedin: "text-linkedin",
@@ -55,7 +97,7 @@ const iconColorMap: Record<string, string> = {
   javascript: "text-javascript",
   nodejs: "text-nodejs",
   mongodb: "text-mongodb",
-  expressjs: "text-muted-foreground",
+  expressjs: "text-foreground-2",
   graphql: "text-graphql",
   chakraui: "text-chakraui",
   sass: "text-sass",
@@ -85,7 +127,6 @@ const iconColorMap: Record<string, string> = {
   resend: "text-foreground",
 };
 
-// Maps icon names to their React components
 const iconComponentMap: Record<
   string,
   React.ComponentType<{ className?: string }>
@@ -132,11 +173,20 @@ const iconComponentMap: Record<
   resend: SiResend,
 };
 
+export function getTechLabel(name: string): string {
+  const normalized = name.toLowerCase();
+  return (
+    TECH_LABELS[normalized] ??
+    name.charAt(0).toUpperCase() + name.slice(1)
+  );
+}
+
 interface RenderIconProps {
   name: string;
   url?: string;
   className?: string;
   withColor?: boolean;
+  showTooltip?: boolean;
 }
 
 export function RenderIcon({
@@ -144,51 +194,49 @@ export function RenderIcon({
   url,
   className,
   withColor = false,
+  showTooltip = true,
 }: RenderIconProps) {
   const normalized = name.toLowerCase();
   const IconComponent = iconComponentMap[normalized];
+  const label = getTechLabel(name);
 
   const iconClassName = cn(
-    withColor && iconColorMap[normalized],
-    !withColor && "text-muted-foreground",
-    className,
+    withColor ? iconColorMap[normalized] : "text-muted-foreground",
+    className
   );
 
-  // Renders icon node (component or fallback text node)
   const iconNode = IconComponent ? (
     <IconComponent className={iconClassName} />
   ) : (
-    <div className={iconClassName}>{name}</div>
+    <span className={cn("text-[11px] font-mono leading-none", iconClassName)}>
+      {label}
+    </span>
   );
 
-  // Tooltip logic with group (for proper hover/focus behavior)
-  const label =
-    normalized === "framer-motion"
-      ? "Framer Motion"
-      : normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  const trigger = url ? (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="inline-flex items-center justify-center focus:outline-none"
+    >
+      {iconNode}
+    </a>
+  ) : (
+    <span className="inline-flex items-center justify-center">{iconNode}</span>
+  );
 
-  const tooltipNode = (
-    <div className="relative inline-block group/icon focus-within:outline-none">
-      {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="focus:outline-none"
-          tabIndex={0}
-        >
-          {iconNode}
-        </a>
-      ) : (
-        iconNode
-      )}
-      {/* Tooltip (visible on hover/focus) */}
+  if (!showTooltip) return trigger;
+
+  return (
+    <div className="relative inline-flex items-center group/icon focus-within:outline-none">
+      {trigger}
       <div
         className={cn(
-          "pointer-events-none absolute z-20 left-1/2 -translate-x-1/2",
-          "bottom-full mb-2 px-2 py-1 rounded bg-popover text-xs text-popover-foreground shadow",
-          "opacity-0 group-hover/icon:opacity-100 group-focus-within/icon:opacity-100 transition-opacity duration-150",
-          "whitespace-nowrap",
+          "pointer-events-none absolute z-30 left-1/2 -translate-x-1/2 bottom-full mb-2",
+          "px-2 py-0.5 rounded-md border border-border bg-popover text-[11px] font-mono text-popover-foreground shadow-sm",
+          "opacity-0 translate-y-0.5 group-hover/icon:opacity-100 group-hover/icon:translate-y-0 group-focus-within/icon:opacity-100 transition-all duration-150 whitespace-nowrap"
         )}
         role="tooltip"
       >
@@ -196,6 +244,4 @@ export function RenderIcon({
       </div>
     </div>
   );
-
-  return tooltipNode;
 }

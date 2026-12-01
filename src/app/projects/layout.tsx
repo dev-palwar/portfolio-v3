@@ -9,11 +9,13 @@ export default function ProjectsLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  const isIndex = pathname === "/projects";
 
   return (
     <main className="min-h-screen">
       <NavigationButton
-        label={pathname === "/projects" ? "Back to home" : "Back to projects"}
+        href={isIndex ? "/" : "/projects"}
+        label={isIndex ? "Home" : "All projects"}
       />
       {children}
     </main>

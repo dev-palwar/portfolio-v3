@@ -9,10 +9,13 @@ export default function WritingsLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
+  const isIndex = pathname === "/writings";
+
   return (
     <main className="min-h-screen">
       <NavigationButton
-        label={pathname === "/writings" ? "Back to home" : "Back to writings"}
+        href={isIndex ? "/" : "/writings"}
+        label={isIndex ? "Home" : "All writings"}
       />
       {children}
     </main>

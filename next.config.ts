@@ -1,14 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   images: {
-    // Allows loading images from i.ibb.co for external portfolio images
-    domains: [
-      "i.ibb.co",
-      "nooblinux.com",
-      "images.pexels.com",
-      "via.placeholder.com",
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ibb.co" },
+      { protocol: "https", hostname: "nooblinux.com" },
+      { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "via.placeholder.com" },
     ],
   },
 };

@@ -1,70 +1,29 @@
-import { Typography } from "@/components/ui/typography";
-import type { ProjectMetadata } from "@/types/portfolio";
+import type { ProjectMetadata as ProjectMetadataType } from "@/types/portfolio";
 
 interface ProjectMetadataProps {
-  metadata: ProjectMetadata;
+  metadata: ProjectMetadataType;
 }
 
-/**
- * Displays project metadata in a grid layout.
- * Shows timeline, role, team, and status information.
- */
 export function ProjectMetadata({ metadata }: ProjectMetadataProps) {
+  const entries = [
+    metadata.role && { label: "Role", value: metadata.role },
+    metadata.team && { label: "Team", value: metadata.team },
+    metadata.timeline && { label: "Timeline", value: metadata.timeline },
+    metadata.status && { label: "Status", value: metadata.status },
+  ].filter(Boolean) as { label: string; value: string }[];
+
+  if (entries.length === 0) return null;
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-border">
-      {metadata.timeline && (
-        <div>
-          <Typography
-            variant="bodySm"
-            className="text-muted-foreground mb-1"
-          >
-            Timeline
-          </Typography>
-          <Typography variant="body" className="font-medium">
-            {metadata.timeline}
-          </Typography>
+    <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-border/80">
+      {entries.map((item) => (
+        <div key={item.label} className="space-y-1">
+          <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            {item.label}
+          </dt>
+          <dd className="text-sm font-medium text-foreground">{item.value}</dd>
         </div>
-      )}
-      {metadata.role && (
-        <div>
-          <Typography
-            variant="bodySm"
-            className="text-muted-foreground mb-1"
-          >
-            Role
-          </Typography>
-          <Typography variant="body" className="font-medium">
-            {metadata.role}
-          </Typography>
-        </div>
-      )}
-      {metadata.team && (
-        <div>
-          <Typography
-            variant="bodySm"
-            className="text-muted-foreground mb-1"
-          >
-            Team
-          </Typography>
-          <Typography variant="body" className="font-medium">
-            {metadata.team}
-          </Typography>
-        </div>
-      )}
-      {metadata.status && (
-        <div>
-          <Typography
-            variant="bodySm"
-            className="text-muted-foreground mb-1"
-          >
-            Status
-          </Typography>
-          <Typography variant="body" className="font-medium">
-            {metadata.status}
-          </Typography>
-        </div>
-      )}
-    </div>
+      ))}
+    </dl>
   );
 }
-

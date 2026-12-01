@@ -1,50 +1,117 @@
+"use client";
+
+import { useState } from "react";
 import type { Experience as ExperienceType } from "@/types/portfolio";
-import { Typography } from "@/components/ui/typography";
 import { ExpCard } from "@/components/reusables/exp-card";
+import { cn } from "@/lib/utils";
 
 interface ExperienceProps {
   experiences: ExperienceType[];
   title?: string;
 }
 
-export function Experience({ experiences, title }: ExperienceProps) {
+export function Experience({
+  experiences,
+  title = "Experience",
+}: ExperienceProps) {
+  const [expandedIds, setExpandedIds] = useState<string[]>(() =>
+    experiences[0] ? [experiences[0].id] : []
+  );
+
+  const allExpanded = expandedIds.length === experiences.length;
+
+  const toggleId = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleAll = () => {
+    setExpandedIds(allExpanded ? [] : experiences.map((e) => e.id));
+  };
+
   return (
-    <div className="spacing-secondary">
-      {/* Section header */}
-      {title && <SectionHeader title={title} />}
-
-      {/* Experience list */}
-      <div className="space-y-0">
-        {experiences.map((exp, index) => (
-          <article
-            key={exp.id}
-            className="relative pl-6 sm:pl-8 pb-8 sm:pb-12 last:pb-0 animate-fade-in-up"
-            style={{ animationDelay: `${index * 0.1}s` }}
+    <section className="space-y-6">
+      <SectionHeader
+        index="01"
+        title={title}
+        right={
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
           >
-            {/* Timeline line */}
-            {index !== experiences.length - 1 && (
-              <div className="absolute left-[5px] top-3 bottom-0 w-px bg-border" />
-            )}
+            {allExpanded ? "Collapse all" : "Expand all"}
+          </button>
+        }
+      />
 
-            {/* Timeline dot */}
-            <div className="absolute left-0 top-2 w-[11px] h-[11px] rounded-full border-2" />
+      <div className="relative space-y-4">
+        {experiences.map((exp, index) => {
+          const isCurrent =
+            index === 0 || exp.period.toLowerCase().includes("present");
 
-            {/* Content card */}
-            <ExpCard exp={exp} />
-          </article>
-        ))}
+          return (
+            <article
+              key={exp.id}
+              className="relative pl-5 sm:pl-7 animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.06}s` }}
+            >
+              {/* Timeline connector */}
+              {index !== experiences.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[4px] top-6 -bottom-4 w-px bg-border"
+                />
+              )}
+
+              {/* Timeline node */}
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "absolute left-0 top-5 size-[9px] rounded-full border-2",
+                  isCurrent
+                    ? "border-portfolio-accent bg-portfolio-accent ring-4 ring-portfolio-accent-muted"
+                    : "border-muted-foreground/50 bg-background"
+                )}
+              />
+
+              <ExpCard
+                exp={exp}
+                isCurrent={isCurrent}
+                isExpanded={expandedIds.includes(exp.id)}
+                onToggle={() => toggleId(exp.id)}
+              />
+            </article>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 }
 
-export function SectionHeader({ title }: { title: string }) {
+export function SectionHeader({
+  index,
+  title,
+  right,
+}: {
+  index?: string;
+  title: string;
+  right?: React.ReactNode;
+}) {
   return (
-    <Typography
-      variant="heading1"
-      className="animate-fade-in-up flex gap-2 items-center"
-    >
-      <span className="text-muted-foreground text-base sm:text-lg">{">"}</span> {title}
-    </Typography>
+    <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-border/80">
+      <div className="flex items-baseline gap-2.5">
+        {index && (
+          <span className="font-mono text-xs text-portfolio-accent">
+            {index}
+          </span>
+        )}
+        <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
+          {title}
+        </h2>
+      </div>
+      {right && <div className="shrink-0">{right}</div>}
+    </div>
   );
 }

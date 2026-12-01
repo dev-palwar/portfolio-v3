@@ -95,6 +95,7 @@ export interface Writing {
   title: string;
   coverImageUrl?: string;
   contentPath: string;
+  readingTime?: string;
 }
 
 /** Represents the complete portfolio data structure. */

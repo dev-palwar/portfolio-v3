@@ -16,14 +16,13 @@ type TypographyProps = React.HTMLAttributes<HTMLElement> & {
 };
 
 const VARIANT_CLASSES: Record<TypographyVariant, string> = {
-  heading1:
-    "text-2xl md:text-3xl font-medium tracking-tight animate-fade-in-up capitalize",
-  heading2: "text-base md:text-lg font-medium tracking-tight capitalize",
-  heading3: "text-sm md:text-sm font-medium tracking-tight capitalize",
-  body: "md:text-lg whitespace-pre-wrap animate-fade-in-up animate-stagger-1",
-  bodySm: "text-sm",
-  listItem: "text-base leading-relaxed tracking-normal",
-  helpText: "text-xs font-medium",
+  heading1: "text-xl sm:text-2xl font-semibold tracking-tight text-foreground",
+  heading2: "text-base sm:text-lg font-medium tracking-tight text-foreground",
+  heading3: "text-sm font-medium tracking-tight text-foreground",
+  body: "text-[15px] sm:text-base leading-relaxed text-foreground-2",
+  bodySm: "text-sm leading-relaxed text-muted-foreground",
+  listItem: "text-sm sm:text-[15px] leading-relaxed text-foreground-2",
+  helpText: "text-xs font-mono text-muted-foreground",
 };
 
 export function Typography({
@@ -32,8 +31,6 @@ export function Typography({
   variant = "body",
   ...props
 }: TypographyProps) {
-  const classes = VARIANT_CLASSES[variant] || VARIANT_CLASSES["body"];
-  return (
-    <Tag className={cn(classes + " leading-relaxed", className)} {...props} />
-  );
+  const classes = VARIANT_CLASSES[variant] || VARIANT_CLASSES.body;
+  return <Tag className={cn(classes, className)} {...props} />;
 }

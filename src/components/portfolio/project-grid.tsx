@@ -1,8 +1,7 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 import { ProjectCard } from "@/components/reusables/project-card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { RenderIcon } from "@/components/reusables/RenderIcon";
 import { SectionHeader } from "@/components/portfolio/experience";
 
 interface ProjectGridProps {
@@ -11,31 +10,40 @@ interface ProjectGridProps {
   limit?: number;
 }
 
-export function ProjectGrid({ projects, title, limit = 4 }: ProjectGridProps) {
+export function ProjectGrid({
+  projects,
+  title = "Featured Work",
+  limit = 4,
+}: ProjectGridProps) {
   const featuredProjects = projects.filter((p) => p.featured).slice(0, limit);
 
   return (
-    <div className="spacing-secondary">
-      {/* Section header */}
-      {title && <SectionHeader title={title} />}
+    <section className="space-y-6">
+      <SectionHeader
+        index="02"
+        title={title}
+        right={
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
+          >
+            <span>All ({projects.length})</span>
+            <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        }
+      />
 
-      {/* Project grid - single column on mobile, 2 columns on larger screens */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {featuredProjects.map((project, index) => (
-          <div key={project.id} className="animate-fade-in-up h-full">
+          <div
+            key={project.id}
+            className="animate-fade-in-up h-full"
+            style={{ animationDelay: `${index * 0.06}s` }}
+          >
             <ProjectCard project={project} />
           </div>
         ))}
       </div>
-
-      <div className="flex justify-end">
-        <Button asChild variant={"outline"}>
-          <Link href="/projects">
-            View all projects
-            <RenderIcon name="next" />
-          </Link>
-        </Button>
-      </div>
-    </div>
+    </section>
   );
 }

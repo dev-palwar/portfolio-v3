@@ -1,52 +1,30 @@
 import type { Components } from "react-markdown";
-import { Typography } from "../ui/typography";
+import { CodeBlock } from "./code-block";
 
-/**
- * Resolves image source paths from Notion exports.
- * Handles external URLs, relative paths, and simple filenames.
- */
 function resolveImageSrc(src: string | undefined): string {
   if (!src) return "";
-
-  // External URLs - uses as-is
-  if (src.startsWith("http://") || src.startsWith("https://")) {
-    return src;
-  }
-
-  // Handles relative paths from Notion exports (e.g., ../../assets/writings/image.jpg)
-  // Extracts just the filename and maps to public folder
+  if (src.startsWith("http://") || src.startsWith("https://")) return src;
+  if (src.startsWith("/")) return src;
   const filename = src.split("/").pop() || src;
-
-  // Checks if it's already a proper path
-  if (src.startsWith("/")) {
-    return src;
-  }
-
-  // Maps to the public assets folder
   return `/assets/writings/${filename}`;
 }
 
-/**
- * Custom markdown components for Notion-like rendering.
- * Provides a clean, professional reading experience.
- */
 export const markdownComponents: Components = {
-  // Headings with proper hierarchy and spacing
-  h1({ node, children, ...props }) {
+  h1({ children, ...props }) {
     return (
-      <Typography
-        className="text-3xl md:text-4xl font-bold text-foreground mt-12 mb-6 first:mt-0 tracking-tight"
+      <h1
+        className="text-2xl sm:text-3xl md:text-4xl font-semibold text-foreground mt-10 mb-5 first:mt-0 tracking-tight leading-tight"
         {...props}
       >
         {children}
-      </Typography>
+      </h1>
     );
   },
 
-  h2({ node, children, ...props }) {
+  h2({ children, ...props }) {
     return (
       <h2
-        className="text-2xl md:text-[1.75rem] font-semibold text-foreground mt-10 mb-4 first:mt-0 tracking-tight pb-3"
+        className="text-xl sm:text-2xl font-semibold text-foreground mt-10 mb-4 first:mt-0 tracking-tight pb-2.5 border-b border-border/60"
         {...props}
       >
         {children}
@@ -54,10 +32,10 @@ export const markdownComponents: Components = {
     );
   },
 
-  h3({ node, children, ...props }) {
+  h3({ children, ...props }) {
     return (
       <h3
-        className="text-xl md:text-[1.375rem] font-semibold text-foreground mt-8 mb-3 first:mt-0 tracking-tight"
+        className="text-lg sm:text-xl font-semibold text-foreground mt-8 mb-3 first:mt-0 tracking-tight"
         {...props}
       >
         {children}
@@ -65,10 +43,10 @@ export const markdownComponents: Components = {
     );
   },
 
-  h4({ node, children, ...props }) {
+  h4({ children, ...props }) {
     return (
       <h4
-        className="text-lg font-semibold text-foreground mt-6 mb-2 first:mt-0"
+        className="text-base font-semibold text-foreground mt-6 mb-2 first:mt-0"
         {...props}
       >
         {children}
@@ -76,11 +54,10 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Paragraph with optimal line height for readability
-  p({ node, children, ...props }) {
+  p({ children, ...props }) {
     return (
       <p
-        className="text-[1.0625rem] leading-[1.8] text-foreground/90 mb-5 last:mb-0"
+        className="text-[15.5px] sm:text-[1.03125rem] leading-[1.8] text-foreground-2 mb-5 last:mb-0"
         {...props}
       >
         {children}
@@ -88,30 +65,26 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Lists with proper styling
-  ul({ node, children, ...props }) {
+  ul({ children, ...props }) {
     return (
-      <ul className="my-5 ml-1 space-y-2.5 list-none" {...props}>
+      <ul className="my-5 ml-1 space-y-2 list-none" {...props}>
         {children}
       </ul>
     );
   },
 
-  ol({ node, children, ...props }) {
+  ol({ children, ...props }) {
     return (
-      <ol
-        className="my-5 ml-1 space-y-2.5 list-none counter-reset-list"
-        {...props}
-      >
+      <ol className="my-5 ml-1 space-y-2 list-none counter-reset-list" {...props}>
         {children}
       </ol>
     );
   },
 
-  li({ node, children, ...props }) {
+  li({ children, ...props }) {
     return (
       <li
-        className="relative pl-6 text-[1.0625rem] leading-[1.75] text-foreground/90 before:content-['•'] before:absolute before:left-0 before:text-foreground/60 before:font-bold"
+        className="relative pl-5 text-[15.5px] sm:text-[1.03125rem] leading-[1.75] text-foreground-2 before:content-['•'] before:absolute before:left-0 before:text-portfolio-accent before:font-bold"
         {...props}
       >
         {children}
@@ -119,14 +92,13 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Inline code with subtle background
-  code({ node, className, children, ...props }: any) {
+  code({ className, children, ...props }) {
     const isInline = !className;
 
     if (isInline) {
       return (
         <code
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-muted text-foreground text-[0.9375rem] font-mono"
+          className="px-1.5 py-0.5 mx-0.5 rounded-md border border-border/60 bg-secondary text-foreground text-[0.875em] font-mono"
           {...props}
         >
           {children}
@@ -134,43 +106,32 @@ export const markdownComponents: Components = {
       );
     }
 
-    // Code blocks - handled by pre
     return (
-      <code className="text-[0.875rem] font-mono" {...props}>
+      <code className="text-[0.875rem] font-mono text-foreground" {...props}>
         {children}
       </code>
     );
   },
 
-  // Code blocks with syntax highlighting feel
-  pre({ node, children, ...props }) {
-    return (
-      <pre
-        className="my-6 p-4 rounded-xl bg-card border border-border overflow-x-auto"
-        {...props}
-      >
-        {children}
-      </pre>
-    );
+  pre({ children, ...props }) {
+    return <CodeBlock {...props}>{children}</CodeBlock>;
   },
 
-  // Images with proper aspect ratio and rounded corners
-  // Uses span wrappers to avoid hydration errors (figure can't be inside p)
-  img({ node, src, alt, ...props }: any) {
-    const resolvedSrc = resolveImageSrc(src);
+  img({ src, alt }) {
+    const resolvedSrc = resolveImageSrc(typeof src === "string" ? src : undefined);
 
     return (
       <span className="block my-8">
-        <span className="block relative rounded-xl overflow-hidden border border-border bg-card/50">
+        <span className="block relative rounded-2xl overflow-hidden border border-border bg-card card-shadow">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={resolvedSrc}
             alt={alt || ""}
             className="w-full h-auto object-cover"
-            loading="lazy"
           />
         </span>
-        {alt && alt !== src?.split("/").pop() && (
-          <span className="block mt-3 text-center text-sm text-muted-foreground italic">
+        {alt && alt !== (typeof src === "string" ? src.split("/").pop() : "") && (
+          <span className="block mt-2.5 text-center text-xs font-mono text-muted-foreground">
             {alt}
           </span>
         )}
@@ -178,8 +139,7 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Links with underline on hover
-  a({ node, href, children, ...props }: any) {
+  a({ href, children, ...props }) {
     const isExternal = href?.startsWith("http");
 
     return (
@@ -187,7 +147,7 @@ export const markdownComponents: Components = {
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="text-primary hover:text-primary/80 underline decoration-primary/30 underline-offset-2 hover:decoration-primary/60 transition-colors"
+        className="text-foreground font-medium underline decoration-portfolio-accent/50 underline-offset-2 hover:decoration-portfolio-accent hover:text-primary transition-colors"
         {...props}
       >
         {children}
@@ -195,8 +155,7 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Bold text
-  strong({ node, children, ...props }) {
+  strong({ children, ...props }) {
     return (
       <strong className="font-semibold text-foreground" {...props}>
         {children}
@@ -204,8 +163,7 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Italic text
-  em({ node, children, ...props }) {
+  em({ children, ...props }) {
     return (
       <em className="italic text-foreground/90" {...props}>
         {children}
@@ -213,11 +171,10 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Blockquotes with left border accent
-  blockquote({ node, children, ...props }) {
+  blockquote({ children, ...props }) {
     return (
       <blockquote
-        className="my-6 pl-5 border-l-[3px] border-border italic text-foreground/80"
+        className="my-6 py-3 px-4 rounded-r-xl border-l-2 border-portfolio-accent bg-card/70 italic text-foreground-2"
         {...props}
       >
         {children}
@@ -225,20 +182,18 @@ export const markdownComponents: Components = {
     );
   },
 
-  // Horizontal rules
-  hr({ node, ...props }) {
+  hr({ ...props }) {
     return (
       <hr
-        className="my-10 border-none h-px bg-gradient-to-r from-transparent via-border to-transparent"
+        className="my-10 border-none h-px bg-border/80"
         {...props}
       />
     );
   },
 
-  // Tables with clean styling
-  table({ node, children, ...props }) {
+  table({ children, ...props }) {
     return (
-      <div className="my-6 overflow-x-auto rounded-lg border border-border">
+      <div className="my-6 overflow-x-auto rounded-xl border border-border bg-card/50">
         <table className="w-full text-sm text-left" {...props}>
           {children}
         </table>
@@ -246,10 +201,10 @@ export const markdownComponents: Components = {
     );
   },
 
-  thead({ node, children, ...props }) {
+  thead({ children, ...props }) {
     return (
       <thead
-        className="bg-card text-foreground border-b border-border"
+        className="bg-secondary/60 text-foreground border-b border-border"
         {...props}
       >
         {children}
@@ -257,23 +212,23 @@ export const markdownComponents: Components = {
     );
   },
 
-  tbody({ node, children, ...props }) {
+  tbody({ children, ...props }) {
     return (
-      <tbody className="divide-y divide-border" {...props}>
+      <tbody className="divide-y divide-border/70" {...props}>
         {children}
       </tbody>
     );
   },
 
-  tr({ node, children, ...props }) {
+  tr({ children, ...props }) {
     return (
-      <tr className="hover:bg-muted/30 transition-colors" {...props}>
+      <tr className="hover:bg-accent/40 transition-colors" {...props}>
         {children}
       </tr>
     );
   },
 
-  th({ node, children, ...props }) {
+  th({ children, ...props }) {
     return (
       <th className="px-4 py-3 font-semibold text-foreground" {...props}>
         {children}
@@ -281,9 +236,9 @@ export const markdownComponents: Components = {
     );
   },
 
-  td({ node, children, ...props }) {
+  td({ children, ...props }) {
     return (
-      <td className="px-4 py-3 text-foreground/90" {...props}>
+      <td className="px-4 py-3 text-foreground-2" {...props}>
         {children}
       </td>
     );

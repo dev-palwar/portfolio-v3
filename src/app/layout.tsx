@@ -2,23 +2,32 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "../providers/theme-provider";
 import { Header } from "@/components/reusables/Header";
+import { Footer } from "@/components/reusables/Footer";
 import NextTopLoader from "nextjs-toploader";
-import { Outfit, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 
-const outfit = Outfit({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-geist-sans",
 });
 
-const playfair = Playfair_Display({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-geist-mono",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
 });
 
 export const metadata: Metadata = {
-  title: "Dev's Portfolio",
-  description: "A developer's portfolio showcasing projects and experience.",
+  title: "Dev Palwar — Full Stack Developer",
+  description:
+    "Full stack developer building modern web products, SaaS backends, and clean interfaces.",
 };
 
 export default function RootLayout({
@@ -28,18 +37,28 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <link rel="icon" href="/me.jpg" type="image/jpg" />
-      <body className={`antialiased ${outfit.variable} ${playfair.variable}`}>
-        <NextTopLoader />
+      <head>
+        <link rel="icon" href="/me.jpg" type="image/jpeg" />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} min-h-screen flex flex-col`}
+      >
+        <NextTopLoader
+          color="var(--color-portfolio-accent)"
+          height={2}
+          showSpinner={false}
+          shadow={false}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem={false}
         >
-          <div className="container-main pb-12 sm:pb-16">
-            <Header />
+          <Header />
+          <div className="container-main flex-1 pt-6 sm:pt-10 pb-16 sm:pb-24">
             {children}
           </div>
+          <Footer />
         </ThemeProvider>
         <Analytics />
       </body>

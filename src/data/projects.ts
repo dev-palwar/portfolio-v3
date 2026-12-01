@@ -82,7 +82,7 @@ export const projects: Project[] = [
         "Implemented a two-stage deduplication mechanism using Redis. </br> First checks a permanent 'already handled' event log in Redis to filter out duplicate webhook retries. </br> Second, acquires a temporary 30-second atomic processing lock (NX) in Redis to block concurrent worker threads from processing the same event.",
         "Created a Redis-backed state machine to track user opt-ins, follow gates, and opening messages across discrete webhooks. </br> Halts execution, registers a pending confirmation in Redis, and leverages Instagram Quick Replies as stateful callbacks to trigger the final payload delivery.",
         "Extracted Graph API rate limit usage headers in real-time on every outgoing request to keep a Redis tracking cache updated. </br> Enforced a 2-second account-level spam guard cooldown and built global panic thresholds that automatically throttle non-premium accounts when the app's overall API limits are threatened.",
-        "Implemented a Write-Behind pattern using Redis lists (rpush) to buffer execution outcomes asynchronously. </br>w Built a background flusher interval that drains the buffer in batches of 500, bulk-deduplicates them, and performs a single transactional DB write every 5 seconds.",
+        "Implemented a Write-Behind pattern using Redis lists (rpush) to buffer execution outcomes asynchronously. </br> Built a background flusher interval that drains the buffer in batches of 500, bulk-deduplicates them, and performs a single transactional DB write every 5 seconds.",
       ],
     },
   },
