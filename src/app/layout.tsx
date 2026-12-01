@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "../providers/theme-provider";
 import { Header } from "@/components/reusables/Header";
-import Footer from "@/components/reusables/Footer";
 import NextTopLoader from "nextjs-toploader";
 import { Outfit, Playfair_Display } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
@@ -37,10 +36,9 @@ export default function RootLayout({
           defaultTheme="light"
           enableSystem={false}
         >
-          <div className="container-main">
+          <div className="container-main pb-12 sm:pb-16">
             <Header />
             {children}
-            <Footer />
           </div>
         </ThemeProvider>
         <Analytics />
