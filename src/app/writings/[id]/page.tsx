@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { markdownComponents } from "@/components/markdown/markdown-components";
-import { calculateReadingTime } from "@/lib/utils";
+import { ReadingProgressPill } from "@/components/writings/reading-progress-pill";
 import { getWritingContent } from "@/lib/writings";
 import { writings } from "@/data/writings";
 
@@ -40,67 +40,64 @@ export default async function WritingPage({
   const nextWriting = index < ordered.length - 1 ? ordered[index + 1] : null;
 
   const markdown = await getWritingContent(writing.contentPath);
-  const readingTime = calculateReadingTime(markdown);
 
   return (
-    <article className="space-y-8 animate-fade-in-up">
-      {/* Article meta strip */}
-      <div className="flex items-center justify-between gap-4 pb-4 border-b border-border/70 font-mono text-xs text-muted-foreground">
-        <span>
-          Article #{String(ordered.length - index).padStart(2, "0")}
-        </span>
-        <span>{readingTime}</span>
-      </div>
+    <>
+      <article className="space-y-8 pb-10 animate-fade-in-up">
+        {/* Markdown body */}
+        <div className="prose-container">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={markdownComponents}
+          >
+            {markdown}
+          </ReactMarkdown>
+        </div>
 
-      {/* Markdown body */}
-      <div className="prose-container">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          components={markdownComponents}
-        >
-          {markdown}
-        </ReactMarkdown>
-      </div>
+        {/* Prev / Next navigation */}
+        {(prevWriting || nextWriting) && (
+          <nav
+            aria-label="More writings"
+            className="pt-8 border-t border-border/60 flex items-center justify-between gap-4"
+          >
+            {prevWriting ? (
+              <Link
+                href={`/writings/${prevWriting.id}`}
+                className="group min-w-0 py-1"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <ArrowLeft className="size-3 group-hover:-translate-x-0.5 transition-transform" />
+                  Newer
+                </span>
+                <p className="mt-0.5 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
+                  {prevWriting.title}
+                </p>
+              </Link>
+            ) : (
+              <div />
+            )}
 
-      {/* Prev / Next navigation */}
-      {(prevWriting || nextWriting) && (
-        <nav
-          aria-label="More writings"
-          className="pt-8 border-t border-border/80 grid grid-cols-1 sm:grid-cols-2 gap-3"
-        >
-          {prevWriting ? (
-            <Link
-              href={`/writings/${prevWriting.id}`}
-              className="rounded-xl border border-border/80 bg-card/60 hover:bg-card p-4 transition-colors group"
-            >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                <ArrowLeft className="size-3 group-hover:-translate-x-0.5 transition-transform" />
-                Newer
-              </span>
-              <p className="mt-1 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
-                {prevWriting.title}
-              </p>
-            </Link>
-          ) : (
-            <div />
-          )}
+            {nextWriting ? (
+              <Link
+                href={`/writings/${nextWriting.id}`}
+                className="group min-w-0 py-1 text-right"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Older
+                  <ArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+                <p className="mt-0.5 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
+                  {nextWriting.title}
+                </p>
+              </Link>
+            ) : (
+              <div />
+            )}
+          </nav>
+        )}
+      </article>
 
-          {nextWriting && (
-            <Link
-              href={`/writings/${nextWriting.id}`}
-              className="rounded-xl border border-border/80 bg-card/60 hover:bg-card p-4 transition-colors text-right group"
-            >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                Older
-                <ArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
-              </span>
-              <p className="mt-1 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
-                {nextWriting.title}
-              </p>
-            </Link>
-          )}
-        </nav>
-      )}
-    </article>
+      <ReadingProgressPill title={writing.title} />
+    </>
   );
 }

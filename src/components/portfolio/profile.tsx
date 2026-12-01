@@ -24,7 +24,7 @@ export function Profile({
       {/* Identity + Socials Row */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="relative size-13 sm:size-14 rounded-2xl overflow-hidden border border-border bg-card shrink-0 card-shadow">
+          <div className="relative size-13 sm:size-14 rounded-2xl overflow-hidden bg-muted shrink-0 ring-1 ring-black/5 dark:ring-white/10">
             <Image
               src="/me.jpg"
               alt={name}
@@ -59,17 +59,17 @@ export function Profile({
           </div>
         </div>
 
-        {/* Social links */}
-        <div className="flex items-center gap-1.5">
+        {/* Social links - unboxed */}
+        <div className="flex items-center gap-1">
           {socials.map((social) => (
             <div
               key={social.platform}
-              className="size-8 rounded-lg border border-border/80 bg-card/70 hover:bg-accent hover:border-foreground/20 flex items-center justify-center transition-colors"
+              className="size-8 rounded-full hover:bg-secondary/70 flex items-center justify-center transition-colors"
             >
               <RenderIcon
                 name={social.platform}
                 url={social.url}
-                className="text-base text-muted-foreground hover:text-foreground transition-colors"
+                className="text-[17px] text-muted-foreground hover:text-foreground transition-colors"
               />
             </div>
           ))}
@@ -82,7 +82,7 @@ export function Profile({
       </p>
 
       {/* Primary Actions */}
-      <div className="flex flex-wrap items-center gap-2.5 pt-1">
+      <div className="flex flex-wrap items-center gap-2 pt-1">
         <a
           href="mailto:devpalwar06@gmail.com"
           className="inline-flex items-center gap-2 h-9 px-4 rounded-full bg-foreground text-background text-xs sm:text-[13px] font-medium hover:opacity-90 transition-opacity"
@@ -95,7 +95,7 @@ export function Profile({
           href="/devs-resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-border bg-card text-foreground text-xs sm:text-[13px] font-medium hover:bg-accent hover:border-foreground/20 transition-colors"
+          className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-secondary/80 text-foreground text-xs sm:text-[13px] font-medium hover:bg-secondary transition-colors"
         >
           <FileText className="size-3.5 text-muted-foreground" />
           <span>Resume / CV</span>

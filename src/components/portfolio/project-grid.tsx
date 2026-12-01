@@ -33,15 +33,9 @@ export function ProjectGrid({
         }
       />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {featuredProjects.map((project, index) => (
-          <div
-            key={project.id}
-            className="animate-fade-in-up h-full"
-            style={{ animationDelay: `${index * 0.06}s` }}
-          >
-            <ProjectCard project={project} />
-          </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10">
+        {featuredProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </section>

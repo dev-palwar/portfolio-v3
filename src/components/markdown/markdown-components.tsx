@@ -13,7 +13,7 @@ export const markdownComponents: Components = {
   h1({ children, ...props }) {
     return (
       <h1
-        className="text-2xl sm:text-3xl md:text-4xl font-semibold text-foreground mt-10 mb-5 first:mt-0 tracking-tight leading-tight"
+        className="scroll-mt-20 text-2xl sm:text-3xl md:text-4xl font-semibold text-foreground mt-10 mb-5 first:mt-0 tracking-tight leading-tight"
         {...props}
       >
         {children}
@@ -24,7 +24,7 @@ export const markdownComponents: Components = {
   h2({ children, ...props }) {
     return (
       <h2
-        className="text-xl sm:text-2xl font-semibold text-foreground mt-10 mb-4 first:mt-0 tracking-tight pb-2.5 border-b border-border/60"
+        className="scroll-mt-20 text-xl sm:text-2xl font-semibold text-foreground mt-10 mb-4 first:mt-0 tracking-tight pb-2.5 border-b border-border/50"
         {...props}
       >
         {children}
@@ -35,7 +35,7 @@ export const markdownComponents: Components = {
   h3({ children, ...props }) {
     return (
       <h3
-        className="text-lg sm:text-xl font-semibold text-foreground mt-8 mb-3 first:mt-0 tracking-tight"
+        className="scroll-mt-20 text-lg sm:text-xl font-semibold text-foreground mt-8 mb-3 first:mt-0 tracking-tight"
         {...props}
       >
         {children}

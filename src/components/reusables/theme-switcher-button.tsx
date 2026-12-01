@@ -54,7 +54,7 @@ export default function ThemeSwitcher() {
       onClick={handleToggle}
       aria-label="Toggle color theme"
       title="Toggle color theme"
-      className="relative inline-flex size-8 items-center justify-center rounded-full border border-border bg-card/70 text-muted-foreground hover:text-foreground hover:border-foreground/25 hover:bg-accent transition-all duration-200"
+      className="relative inline-flex size-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/70 transition-all duration-200"
     >
       <Moon className="size-3.5 block dark:hidden" />
       <Sun className="size-3.5 hidden dark:block" />

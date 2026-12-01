@@ -46,7 +46,7 @@ export function Experience({
         }
       />
 
-      <div className="relative space-y-4">
+      <div className="relative space-y-6">
         {experiences.map((exp, index) => {
           const isCurrent =
             index === 0 || exp.period.toLowerCase().includes("present");
@@ -54,25 +54,23 @@ export function Experience({
           return (
             <article
               key={exp.id}
-              className="relative pl-5 sm:pl-7 animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.06}s` }}
+              className="relative pl-5 sm:pl-6 animate-fade-in-up"
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
-              {/* Timeline connector */}
               {index !== experiences.length - 1 && (
                 <div
                   aria-hidden="true"
-                  className="absolute left-[4px] top-6 -bottom-4 w-px bg-border"
+                  className="absolute left-[4px] top-5 -bottom-6 w-px bg-border/80"
                 />
               )}
 
-              {/* Timeline node */}
               <div
                 aria-hidden="true"
                 className={cn(
-                  "absolute left-0 top-5 size-[9px] rounded-full border-2",
+                  "absolute left-0 top-3.5 size-[9px] rounded-full border-2",
                   isCurrent
                     ? "border-portfolio-accent bg-portfolio-accent ring-4 ring-portfolio-accent-muted"
-                    : "border-muted-foreground/50 bg-background"
+                    : "border-muted-foreground/40 bg-background"
                 )}
               />
 
@@ -100,7 +98,7 @@ export function SectionHeader({
   right?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 pb-3 border-b border-border/80">
+    <div className="flex items-baseline justify-between gap-4 pb-2.5 border-b border-border/60">
       <div className="flex items-baseline gap-2.5">
         {index && (
           <span className="font-mono text-xs text-portfolio-accent">

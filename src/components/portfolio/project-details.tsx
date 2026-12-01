@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { RenderIcon, getTechLabel } from "@/components/reusables/RenderIcon";
-import { ProjectMetadata } from "@/components/project-metadata";
+import { RenderIcon } from "@/components/reusables/RenderIcon";
 import { ProjectDetails, type Project } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -46,14 +45,14 @@ export function ProjectDetailsComponent({
     <article className="space-y-10 sm:space-y-12 animate-fade-in-up">
       {/* Header */}
       <header className="space-y-6">
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {project.metadata?.status && (
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono border",
+                "inline-flex items-center gap-1.5 text-[11px] font-mono",
                 isBuilding
-                  ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-emerald-600 dark:text-emerald-400"
               )}
             >
               <span
@@ -82,7 +81,7 @@ export function ProjectDetailsComponent({
         </div>
 
         {/* Links + Stack */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col gap-[1.8rem]">
           {project.links && project.links.length > 0 && (
             <div className="flex flex-wrap items-center gap-2.5">
               {project.links.map((link, idx) => (
@@ -95,7 +94,7 @@ export function ProjectDetailsComponent({
                     "inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs sm:text-[13px] font-medium transition-all",
                     idx === 0
                       ? "bg-foreground text-background hover:opacity-90"
-                      : "border border-border bg-card text-foreground hover:bg-accent"
+                      : "bg-secondary/80 text-foreground hover:bg-secondary"
                   )}
                 >
                   <RenderIcon
@@ -115,30 +114,22 @@ export function ProjectDetailsComponent({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-3">
             {project.techStack.map((tech) => (
-              <span
+              <RenderIcon
                 key={tech}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-border/80 bg-card/70 text-[11px] font-mono text-foreground-2"
-              >
-                <RenderIcon
-                  name={tech}
-                  withColor
-                  showTooltip={false}
-                  className="text-xs"
-                />
-                <span>{getTechLabel(tech)}</span>
-              </span>
+                name={tech}
+                withColor
+                className="text-lg"
+              />
             ))}
           </div>
         </div>
-
-        {project.metadata && <ProjectMetadata metadata={project.metadata} />}
       </header>
 
       {/* Hero Visual */}
       {project.imageUrl && (
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-border bg-card card-shadow">
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-muted/70 ring-1 ring-inset ring-black/5 dark:ring-white/10">
           <Image
             src={project.imageUrl}
             alt={project.title}
@@ -192,7 +183,7 @@ export function ProjectDetailsComponent({
                     key={index}
                     className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground-2"
                   >
-                    <span className="mt-2.5 size-1.5 rounded-full bg-portfolio-accent shrink-0" />
+                    <span className="mt-2.5 size-1 rounded-full bg-portfolio-accent shrink-0" />
                     <span
                       className={linkCss}
                       dangerouslySetInnerHTML={{ __html: reason }}
@@ -208,22 +199,22 @@ export function ProjectDetailsComponent({
               <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
                 Key Features
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ul className="divide-y divide-border/50">
                 {detailedDetails.features.map((feature, index) => (
-                  <div
+                  <li
                     key={index}
-                    className="rounded-xl border border-border/80 bg-card/60 p-4 text-sm leading-relaxed text-foreground-2 flex items-start gap-2.5"
+                    className="py-3 first:pt-0 last:pb-0 text-sm sm:text-[15px] leading-relaxed text-foreground-2 flex items-start gap-3.5"
                   >
-                    <span className="font-mono text-[11px] text-portfolio-accent pt-0.5 shrink-0">
+                    <span className="font-mono text-[11px] text-portfolio-accent pt-1 shrink-0 tabular-nums">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span
                       className={linkCss}
                       dangerouslySetInnerHTML={{ __html: feature }}
                     />
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </section>
           )}
 
@@ -232,25 +223,18 @@ export function ProjectDetailsComponent({
               <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
                 Tech Stack
               </h2>
-              <div className="rounded-xl border border-border/80 bg-card/60 divide-y divide-border/70">
+              <div className="divide-y divide-border/50 border-y border-border/50">
                 {stackGroups.map(([label, items]) => (
                   <div
                     key={label}
-                    className="p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6"
+                    className="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6"
                   >
                     <span className="w-36 shrink-0 font-mono text-xs text-muted-foreground">
                       {label}
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {items?.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-0.5 rounded-md bg-secondary text-xs font-mono text-foreground-2"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-sm text-foreground-2">
+                      {items?.join(" · ")}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -263,14 +247,14 @@ export function ProjectDetailsComponent({
                 <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground">
                   Challenges &amp; Solutions
                 </h2>
-                <div className="space-y-4">
+                <div className="divide-y divide-border/50">
                   {detailedDetails.challenges.map((challenge, index) => (
                     <div
                       key={index}
-                      className="rounded-xl border border-border/80 bg-card/70 p-5 space-y-2.5"
+                      className="py-4 first:pt-0 last:pb-0 space-y-2"
                     >
-                      <div className="flex items-start gap-2.5">
-                        <span className="mt-0.5 shrink-0 rounded-md bg-portfolio-accent-muted px-2 py-0.5 font-mono text-[11px] text-portfolio-accent">
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-mono text-[11px] text-portfolio-accent shrink-0">
                           Challenge
                         </span>
                         <h3 className="text-sm sm:text-base font-medium text-foreground">
@@ -280,7 +264,7 @@ export function ProjectDetailsComponent({
                       {detailedDetails.solutions?.[index] && (
                         <p
                           className={cn(
-                            "text-sm leading-relaxed text-foreground-2 pl-0 sm:pl-[76px]",
+                            "text-sm leading-relaxed text-foreground-2 pl-0 sm:pl-[74px]",
                             linkCss
                           )}
                           dangerouslySetInnerHTML={{
@@ -308,7 +292,7 @@ export function ProjectDetailsComponent({
                           key={index}
                           className="flex items-start gap-3 text-[15px] leading-relaxed text-foreground-2"
                         >
-                          <span className="mt-2.5 size-1.5 rounded-full bg-emerald-500 shrink-0" />
+                          <span className="mt-2.5 size-1 rounded-full bg-emerald-500 shrink-0" />
                           <span
                             dangerouslySetInnerHTML={{ __html: achievement }}
                           />
@@ -357,7 +341,7 @@ export function ProjectDetailsComponent({
                     key={`${detailIndex}-${featureIndex}`}
                     className="flex items-start gap-3 text-sm leading-relaxed text-foreground-2"
                   >
-                    <span className="mt-2 size-1.5 rounded-full bg-portfolio-accent shrink-0" />
+                    <span className="mt-2 size-1 rounded-full bg-portfolio-accent shrink-0" />
                     <span dangerouslySetInnerHTML={{ __html: feature }} />
                   </li>
                 ))
@@ -370,18 +354,18 @@ export function ProjectDetailsComponent({
       {(prevProject || nextProject) && (
         <nav
           aria-label="More projects"
-          className="pt-8 border-t border-border/80 grid grid-cols-1 sm:grid-cols-2 gap-3"
+          className="pt-8 border-t border-border/60 flex items-center justify-between gap-4"
         >
           {prevProject ? (
             <Link
               href={`/projects/${prevProject.id}`}
-              className="rounded-xl border border-border/80 bg-card/60 hover:bg-card p-4 transition-colors group"
+              className="group min-w-0 py-1"
             >
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 <ArrowLeft className="size-3 group-hover:-translate-x-0.5 transition-transform" />
                 Previous
               </span>
-              <p className="mt-1 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
+              <p className="mt-0.5 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
                 {prevProject.title}
               </p>
             </Link>
@@ -392,13 +376,13 @@ export function ProjectDetailsComponent({
           {nextProject && (
             <Link
               href={`/projects/${nextProject.id}`}
-              className="rounded-xl border border-border/80 bg-card/60 hover:bg-card p-4 transition-colors text-right group"
+              className="group min-w-0 py-1 text-right"
             >
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 Next
                 <ArrowRight className="size-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
-              <p className="mt-1 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
+              <p className="mt-0.5 font-medium text-sm text-foreground group-hover:text-primary transition-colors truncate">
                 {nextProject.title}
               </p>
             </Link>
